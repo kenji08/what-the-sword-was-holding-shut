@@ -1,0 +1,70 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "What the Sword Was Holding Shut",
+    "description": "You pulled a sword out of the rock. Somewhere deep in the cave, something opened. A boss fight with GARAN, the stone warrior. Entry for GAME OVER 2026: The Final Boss Fight.",
+    "favicon": "favicon_asset"
+  },
+  "contact": {
+    "name": "KENJI"
+  },
+  "main": "bin/index.js",
+  "tags": [
+    "game"
+  ],
+  "scene": {
+    "parcels": [
+      "0,0",
+      "1,0",
+      "2,0",
+      "3,0",
+      "0,1",
+      "1,1",
+      "2,1",
+      "3,1",
+      "0,2",
+      "1,2",
+      "2,2",
+      "3,2",
+      "0,3",
+      "1,3",
+      "2,3",
+      "3,3"
+    ],
+    "base": "0,0"
+  },
+  "spawnPoints": [
+    {
+      "name": "start",
+      "default": true,
+      "position": {
+        "x": [
+          32,
+          32
+        ],
+        "y": [
+          0.2,
+          0.2
+        ],
+        "z": [
+          14,
+          14
+        ]
+      },
+      "cameraTarget": {
+        "x": 32,
+        "y": 1.2,
+        "z": 30
+      }
+    }
+  ],
+  "worldConfiguration": {
+    "name": "rgl4.dcl.eth",
+    "skyboxConfig": {
+      "fixedTime": 54000
+    }
+  },
+  "requiredPermissions": [],
+  "authoritativeMultiplayer": true
+}

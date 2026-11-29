@@ -1,0 +1,14 @@
+# made by the build / tools
+node_modules/
+bin/
+__pycache__/
+.DS_Store
+*.wav
+
+# local copies and autosaves
+_backup/
+*.blend1
+
+# earlier music (Suno), no longer used: kept locally, not published
+design/The Final Rite.mp3
+assets/audio/bgm_rite.mp3
