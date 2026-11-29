@@ -2,6 +2,7 @@ import { Color4 } from '@dcl/sdk/math'
 import ReactEcs, { Button, Label, ReactEcsRenderer, UiEntity } from '@dcl/sdk/react-ecs'
 import { TUNE } from './state'
 import { openExternalUrl } from '~system/RestrictedActions'
+import { getExplorerInformation } from '~system/Runtime'
 import { boardLines, clock1, pts } from './leaderboard'
 import { HURT_FLASH } from './player'
 
@@ -52,6 +53,10 @@ let s: HudState
 let onRetry: () => void = () => {}
 let onPause: () => void = () => {}
 let onSpecial: () => void = () => {}
+/** on a phone: the UI is drawn on a wider virtual screen (so it comes out smaller), the keyboard hints are hidden and the SPECIAL button is bigger */
+let mobile = false
+/** the virtual screen on phones. The SDK's own phone default is 1600x720, which made this UI (laid out for 1920x1080) far too big; a 16:9 size would be replaced by that default, so this one is 20:9 */
+const MOBILE_SCREEN = { virtualWidth: 2400, virtualHeight: 1080 }
 
 /** which buttons the pointer is over (for the hover look) */
 const hover: Record<string, boolean> = {}
@@ -192,7 +197,7 @@ const PlayerBar = () => {
   const heartColor = hk > 0.8 ? Color4.White() : RED
   return (
     <UiEntity
-      uiTransform={{ positionType: 'absolute', position: { bottom: 24, left: '50%' }, margin: { left: -330 + shake }, width: 660, height: 186, flexDirection: 'column', alignItems: 'center', padding: { top: 8 }, borderRadius: 14 }}
+      uiTransform={{ positionType: 'absolute', position: { bottom: 24, left: '50%' }, margin: { left: -330 + shake }, width: 660, height: ready && mobile ? 242 : 186, flexDirection: 'column', alignItems: 'center', padding: { top: 8 }, borderRadius: 14 }}
       uiBackground={{ color: SHADE }}
     >
       <Label value={hearts.join(' ')} fontSize={74} color={heartColor} uiTransform={{ width: 660, height: 84 }} />
@@ -206,8 +211,8 @@ const PlayerBar = () => {
       </UiEntity>
       {ready ? (
         // a button too, since phones have no F key: tap it (or press F)
-        <UiEntity uiTransform={{ width: 660, height: 48, justifyContent: 'center', alignItems: 'center', margin: { top: 2 } }}>
-          <Btn id="special" label="SPECIAL  [F]" onPress={onSpecial} w={360} h={46} font={30} />
+        <UiEntity uiTransform={{ width: 660, height: mobile ? 96 : 48, justifyContent: 'center', alignItems: 'center', margin: { top: mobile ? 8 : 2 } }}>
+          <Btn id="special" label={mobile ? 'SPECIAL' : 'SPECIAL  [F]'} onPress={onSpecial} w={mobile ? 440 : 360} h={mobile ? 88 : 46} font={mobile ? 44 : 30} />
         </UiEntity>
       ) : (
         <Label value="SPECIAL" fontSize={26} color={Color4.create(1, 1, 1, 0.7)} uiTransform={{ width: 660, height: 48 }} />
@@ -312,7 +317,7 @@ const Hud = () => {
       )}
       {fightUi && <BossBar />}
       {s.flow === 'fight' && s.introT > 4 && <NameReveal />}
-      {s.flow === 'fight' && <Controls />}
+      {s.flow === 'fight' && !mobile && <Controls />}
       {s.flow === 'fight' && <PlayerBar />}
       {s.flow === 'fight' && <Pause />}
 
@@ -380,4 +385,12 @@ export function setupUi(state: HudState, retry: () => void, pause: () => void, s
   onPause = pause
   onSpecial = special
   ReactEcsRenderer.setUiRenderer(Hud)
+  // phones: redraw on the wider virtual screen once the explorer says it is one
+  getExplorerInformation({})
+    .then((info) => {
+      if (info.platform !== 'mobile') return
+      mobile = true
+      ReactEcsRenderer.setUiRenderer(Hud, MOBILE_SCREEN)
+    })
+    .catch(() => {})
 }
