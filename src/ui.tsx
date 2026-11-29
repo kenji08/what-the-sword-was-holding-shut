@@ -107,25 +107,33 @@ function hint() {
   return ''
 }
 
-const Cutin = () => {
-  const barH = `${Math.round(s.bars * 20)}%` as `${number}%`
-  return (
-    <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%' }}>
-      {s.bars > 0 && (
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: barH }} uiBackground={{ color: Color4.Black() }} />
-      )}
-      {s.bars > 0 && (
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { bottom: 0, left: 0 }, width: '100%', height: barH }} uiBackground={{ color: Color4.Black() }} />
-      )}
-      {s.cutinFrame >= 0 && (
+/**
+ * The cut-ins (sword pull, special move): a framed panel in the middle of the screen, like a comic panel,
+ * with the game still visible around it. The frames are 2:1 and sized in vh so they keep that shape on any screen.
+ * s.bars (0..1, eased in and out by index.ts) dims the scene a little behind the panel.
+ */
+const Cutin = () => (
+  <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center' }}>
+    {s.bars > 0 && (
+      <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%' }} uiBackground={{ color: Color4.create(0, 0, 0, 0.3 * s.bars) }} />
+    )}
+    {s.cutinFrame >= 0 && (
+      <UiEntity uiTransform={{ width: '107vh', height: '55.5vh', margin: { top: '2vh' } }}>
+        {/* shadow, then the gold rim, then the picture */}
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: '1.2vh', left: '1.2vh' }, width: '100%', height: '100%', borderRadius: 6 }} uiBackground={{ color: Color4.create(0, 0, 0, 0.55) }} />
         <UiEntity
-          uiTransform={{ positionType: 'absolute', position: { top: '20%', left: 0 }, width: '100%', height: '60%' }}
-          uiBackground={{ textureMode: 'stretch', texture: { src: (s.cutinSet === 'special' ? SPECIAL_FRAMES : CUTIN_FRAMES)[s.cutinFrame] } }}
-        />
-      )}
-    </UiEntity>
-  )
-}
+          uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%', padding: '1.5vh', borderRadius: 6 }}
+          uiBackground={{ color: Color4.create(0.85, 0.62, 0.25, 1) }}
+        >
+          <UiEntity
+            uiTransform={{ width: '104vh', height: '52vh' }}
+            uiBackground={{ textureMode: 'stretch', texture: { src: (s.cutinSet === 'special' ? SPECIAL_FRAMES : CUTIN_FRAMES)[s.cutinFrame] } }}
+          />
+        </UiEntity>
+      </UiEntity>
+    )}
+  </UiEntity>
+)
 
 /** All frames drawn tiny and fully transparent from the start, so they are loaded before the cut-in. */
 const Preload = () => (
