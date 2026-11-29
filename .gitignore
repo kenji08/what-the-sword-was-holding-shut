@@ -12,3 +12,4 @@ _backup/
 # earlier music (Suno), no longer used: kept locally, not published
 design/The Final Rite.mp3
 assets/audio/bgm_rite.mp3
+*.blend

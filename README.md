@@ -23,7 +23,7 @@ Controls: WASD move, SPACE jump, E / click swing, F special move, 1 pause (or th
 
 ## The giant
 - `assets/models/giant/*.glb` — seven pieces (body, forearms, thighs, shins) cut from one model so the code can bend the elbows and knees. The axe is part of the right forearm.
-- Made from `design/giant_front.png` (concept art generated with Pollo / GPT Image) on Microsoft's TRELLIS.2 Hugging Face demo (https://huggingface.co/spaces/microsoft/TRELLIS.2). TRELLIS.2's code and weights are MIT (https://github.com/microsoft/TRELLIS.2). Cut, scaled to 7.5 m and exported in Blender (`design/giant.blend`).
+- Made from `design/giant_front.png` (concept art generated with Pollo / GPT Image) on Microsoft's TRELLIS.2 Hugging Face demo (https://huggingface.co/spaces/microsoft/TRELLIS.2). TRELLIS.2's code and weights are MIT (https://github.com/microsoft/TRELLIS.2). Cut, scaled to 7.5 m and exported in Blender. The Blender work files (`*.blend`) are not in this repository.
 - `assets/models/giant.glb` is the uncut model, kept for reference and left out of the scene by `.dclignore`.
 - Joint positions measured on the model live at the top of `src/boss.ts`. If the model is replaced, measure them again.
 
