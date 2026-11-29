@@ -549,7 +549,7 @@ export function damageBoss(n: number, special = false) {
     musicOn = false
     b.flash = 0.35 // the last hit burns white a little longer
     s.quake = 1
-    banner('FINISH!', 1.2)
+    banner('GARAN FALLS', 1.2)
     return
   }
   const broken = Math.floor((TUNE.bossHp - s.hp) / TUNE.barHp)
