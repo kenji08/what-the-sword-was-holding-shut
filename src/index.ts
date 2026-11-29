@@ -62,6 +62,7 @@ let scoreSent = false // this win's score went to the leaderboard
 let deathHeld = false // the giant and the music were stopped for the beat before GAME OVER
 let legHits = 0 // hits on its legs so far; the fourth one gets a tip
 let wasFull = false // the special gauge, last frame: shout once when it fills
+let specialTapped = false // the on-screen SPECIAL button (phones have no F key); used up the same frame
 /** the victory camera: circles you once while you hold the pose */
 let orbitCam: Entity
 let orbiting = false
@@ -555,7 +556,7 @@ function update(dt: number) {
     case 'fight':
       s.fightT += dt
       if (s.gauge >= TUNE.gaugeMax && !wasFull) {
-        s.banner = 'SPECIAL READY — PRESS F'
+        s.banner = 'SPECIAL READY — F / TAP SPECIAL'
         s.bannerT = 2.2
       }
       wasFull = s.gauge >= TUNE.gaugeMax
@@ -563,12 +564,13 @@ function update(dt: number) {
         sp.phase === 'none' &&
         s.gauge >= TUNE.gaugeMax &&
         specialAllowed() &&
-        inputSystem.isTriggered(InputAction.IA_SECONDARY, PointerEventType.PET_DOWN)
+        (specialTapped || inputSystem.isTriggered(InputAction.IA_SECONDARY, PointerEventType.PET_DOWN))
       ) {
         startSpecial()
       }
       break
   }
+  specialTapped = false
   updateSpecial(dt)
   if (s.bannerT > 0) s.bannerT -= dt
   if (s.introT > 0) s.introT -= dt
@@ -635,6 +637,6 @@ export function main() {
   initPlayer()
   buildBoss()
   engine.addSystem(update)
-  setupUi(s, restart, togglePause)
+  setupUi(s, restart, togglePause, () => (specialTapped = true))
   void b
 }

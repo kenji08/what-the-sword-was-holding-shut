@@ -51,6 +51,7 @@ type HudState = {
 let s: HudState
 let onRetry: () => void = () => {}
 let onPause: () => void = () => {}
+let onSpecial: () => void = () => {}
 
 /** which buttons the pointer is over (for the hover look) */
 const hover: Record<string, boolean> = {}
@@ -203,7 +204,14 @@ const PlayerBar = () => {
           />
         </UiEntity>
       </UiEntity>
-      <Label value={ready ? 'SPECIAL READY — press F' : 'SPECIAL'} fontSize={ready ? 34 : 26} color={ready ? GOLD : Color4.create(1, 1, 1, 0.7)} uiTransform={{ width: 660, height: 48 }} />
+      {ready ? (
+        // a button too, since phones have no F key: tap it (or press F)
+        <UiEntity uiTransform={{ width: 660, height: 48, justifyContent: 'center', alignItems: 'center', margin: { top: 2 } }}>
+          <Btn id="special" label="SPECIAL  [F]" onPress={onSpecial} w={360} h={46} font={30} />
+        </UiEntity>
+      ) : (
+        <Label value="SPECIAL" fontSize={26} color={Color4.create(1, 1, 1, 0.7)} uiTransform={{ width: 660, height: 48 }} />
+      )}
     </UiEntity>
   )
 }
@@ -366,9 +374,10 @@ const Hud = () => {
   )
 }
 
-export function setupUi(state: HudState, retry: () => void, pause: () => void) {
+export function setupUi(state: HudState, retry: () => void, pause: () => void, special: () => void) {
   s = state
   onRetry = retry
   onPause = pause
+  onSpecial = special
   ReactEcsRenderer.setUiRenderer(Hud)
 }
