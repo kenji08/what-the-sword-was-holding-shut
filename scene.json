@@ -4,7 +4,8 @@
   "display": {
     "title": "What the Sword Was Holding Shut",
     "description": "You pulled a sword out of the rock. Somewhere deep in the cave, something opened. A boss fight with GARAN, the stone warrior. Entry for GAME OVER 2026: The Final Boss Fight.",
-    "favicon": "favicon_asset"
+    "favicon": "favicon_asset",
+    "navmapThumbnail": "images/scene-thumbnail.jpg"
   },
   "contact": {
     "name": "KENJI"
@@ -65,6 +66,10 @@
       "fixedTime": 54000
     }
   },
-  "requiredPermissions": [],
+  "requiredPermissions": [
+    "ALLOW_TO_MOVE_PLAYER_INSIDE_SCENE",
+    "ALLOW_TO_TRIGGER_AVATAR_EMOTE",
+    "OPEN_EXTERNAL_LINK"
+  ],
   "authoritativeMultiplayer": true
 }
