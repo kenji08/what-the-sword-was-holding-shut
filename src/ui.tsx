@@ -217,7 +217,7 @@ const PlayerBar = () => {
 }
 
 /** where the share button sends people (the jam World) */
-const PLAY_URL = 'https://decentraland.org/play/?realm=rgl4.dcl.eth'
+const PLAY_URL = 'https://decentraland.org/jump/?realm=rgl4.dcl.eth'
 
 /** opens a post on X with this win in it; Decentraland asks the player before it leaves the game */
 function share() {

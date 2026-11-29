@@ -12,7 +12,7 @@ You were exploring a cave. Deep inside, a sword stood in the rock. You pulled it
 - The art, models, cut-ins and music made by nmkenji for this game (listed under "The giant", "Art" and the music line) are © 2026 nmkenji and are not covered by the MIT License. They are here so the scene can be built and run.
 
 ## Play
-In Decentraland: https://decentraland.org/play/?realm=rgl4.dcl.eth (the desktop app is recommended).
+In Decentraland: https://decentraland.org/jump/?realm=rgl4.dcl.eth (the desktop app is recommended).
 
 Controls: WASD move, SPACE jump, E / click swing, F special move, 1 pause (or the PAUSE button, top right). One run takes about 3–5 minutes.
 
