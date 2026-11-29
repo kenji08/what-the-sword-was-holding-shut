@@ -11,8 +11,15 @@ You were exploring a cave. Deep inside, a sword stood in the rock. You pulled it
 - Third-party assets keep their own licenses, listed under "Third-party assets" below.
 - The art, models, cut-ins and music made by nmkenji for this game (listed under "The giant", "Art" and the music line) are © 2026 nmkenji and are not covered by the MIT License. They are here so the scene can be built and run.
 
-## Run it
-`npm install`, then `npm run start` and open the preview in the Decentraland desktop app (`decentraland://realm=http%3A%2F%2F127.0.0.1%3A8000&position=0%2C0&dclenv=org&local-scene=true`). Tested with Node 24. Controls: WASD move, SPACE jump, E / click swing, F special, 1 pause.
+## Play
+In Decentraland: https://decentraland.org/play/?realm=rgl4.dcl.eth (the desktop app is recommended).
+
+Controls: WASD move, SPACE jump, E / click swing, F special move, 1 pause (or the PAUSE button, top right). One run takes about 3–5 minutes.
+
+## Run it locally
+1. Install the Decentraland desktop app and Node 24.
+2. `npm install`
+3. `npm run start` — builds the scene, starts a local copy of the scene's multiplayer server (the leaderboard runs on it) and opens the desktop app at the scene. If the app was already running, quit it first; or open it yourself with `decentraland://realm=http%3A%2F%2F127.0.0.1%3A8000&position=0%2C0&dclenv=org&local-scene=true`.
 
 ## The giant
 - `assets/models/giant/*.glb` — seven pieces (body, forearms, thighs, shins) cut from one model so the code can bend the elbows and knees. The axe is part of the right forearm.
